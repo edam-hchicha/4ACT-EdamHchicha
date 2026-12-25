@@ -56,4 +56,3 @@ pipeline {
         }
     }
 }
-'@ | Set-Content -Encoding UTF8 Jenkinsfile
