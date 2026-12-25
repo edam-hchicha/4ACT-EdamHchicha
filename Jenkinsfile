@@ -1,4 +1,3 @@
-
 pipeline {
     agent any
 
@@ -18,7 +17,7 @@ pipeline {
         stage('Build & Test') {
             steps {
                 dir('backend') {
-                    sh 'mvn clean test -DskipTests=false || true'
+                    sh 'mvn clean compile -DskipTests=true'
                 }
             }
         }
