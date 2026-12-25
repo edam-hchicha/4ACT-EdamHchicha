@@ -26,7 +26,7 @@ pipeline {
             steps {
                 dir('backend') {
                     withSonarQubeEnv('SonarQube') {
-                        sh 'mvn sonar:sonar -Dsonar.projectKey=4ACT-EdamHchicha -Dsonar.projectName=4ACT-EdamHchicha'
+                        sh 'mvn org.sonarsource.scanner.maven:sonar-maven-plugin:sonar -Dsonar.projectKey=4ACT-EdamHchicha -Dsonar.projectName=4ACT-EdamHchicha'
                     }
                 }
             }
