@@ -4,7 +4,7 @@ pipeline {
     environment {
         MAVEN_OPTS = "-Xmx512m -Xms256m"
         DOCKER_IMAGE = "edamhchicha/edamhchicha-4act-appgestiondesprojets"
-        DOCKER_CREDS = "dockerhub-credentials"
+        DOCKER_CREDS = "dockerhub-creds"
     }
 
     stages {
