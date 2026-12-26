@@ -1,0 +1,20 @@
+---
+- name: Configuration et vérification de l'environnement DevOps
+  hosts: localhost
+  connection: local
+  become: yes
+  tasks:
+    - name: Vérifier que Docker est installé et démarré
+      service:
+        name: docker
+        state: started
+        enabled: yes
+
+    - name: Lister les conteneurs actifs
+      command: docker ps
+      register: docker_status
+      changed_when: false
+
+    - name: Afficher les conteneurs actifs
+      debug:
+        var: docker_status.stdout_lines
