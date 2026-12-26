@@ -53,7 +53,9 @@ pipeline {
                 }
             }
         }
-        post {
+    }
+
+    post {
         success {
             mail to: 'edamhchicha301@gmail.com',
                  subject: "Jenkins BUILD SUCCESS: ${env.JOB_NAME} #${env.BUILD_NUMBER}",
@@ -64,6 +66,5 @@ pipeline {
                  subject: "Jenkins BUILD FAILURE: ${env.JOB_NAME} #${env.BUILD_NUMBER}",
                  body: "Le pipeline ${env.JOB_NAME} (#${env.BUILD_NUMBER}) a échoué.\nLogs : ${env.BUILD_URL}"
         }
-    }
     }
 }
